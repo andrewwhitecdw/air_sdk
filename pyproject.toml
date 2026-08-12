@@ -9,7 +9,7 @@ authors = ["NVIDIA Air <air-support@nvidia.com>"]
 readme = "README.md"
 
 [tool.poetry.urls]
-"Homepage" = "https://github.com/NVIDIA/air_sdk/issues"
+"Homepage" = "https://github.com/NVIDIA/air_sdk"
 "Bug Tracker" = "https://github.com/NVIDIA/air_sdk/issues"
 
 [tool.poetry.dependencies]
