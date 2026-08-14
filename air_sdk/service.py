@@ -169,4 +169,9 @@ class ServiceApi:
                         break
         if not resolved:
             raise ValueError('Interface ' + interface + ' does not exist')
-        return self.client.simulation_interfaces.list(original=resolved, simulation=simulation)[0]
+        simulation_interfaces = self.client.simulation_interfaces.list(
+            original=resolved, simulation=simulation
+        )
+        if not simulation_interfaces:
+            raise ValueError('No simulation interface found for ' + interface)
+        return simulation_interfaces[0]
