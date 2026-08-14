@@ -56,8 +56,8 @@ def type_check(value: Any, expected_type: Type[Any]) -> bool:
     from air_sdk.v2.air_model import PrimaryKey  # noqa
 
     if isinstance(expected_type, ForwardRef):
-        if sys.version_info >= (3, 9):  # Python 3.9+ requires a third `recursive_guard` arg
-            expected_type = expected_type._evaluate(globals(), locals(), frozenset())
+        if sys.version_info >= (3, 9):  # Python 3.9+ requires a `recursive_guard` arg
+            expected_type = expected_type._evaluate(globals(), locals(), recursive_guard=frozenset())
         else:
             expected_type = expected_type._evaluate(globals(), locals())
     origin = get_origin(expected_type)
